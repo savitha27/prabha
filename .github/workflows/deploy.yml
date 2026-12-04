@@ -1,0 +1,26 @@
+
+name: Apache CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Verify Application Files
+        run: |
+          echo "Checking website files"
+          test -f index.html
+          echo "Website files verified successfully"
+
+      - name: Build Completed
+        run: echo "Apache CI Pipeline Successful!"
